@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Core Colors - Clean Executive Slate & Gold Theme */
+  --bg-app: #f8fafc;
+  /* Crisp cool marble/slate tint */
+  --bg-sidebar: #0f172a;
+  /* Prestigious deep executive navy */
+  --bg-panel: #ffffff;
+  /* Pristine white premium sheets */
+
+  /* Borders and Focus outlines */
+  --border-subtle: rgba(212, 175, 55, 0.22);
+  /* Clean brushed gold border */
+  --border-focus: rgba(158, 27, 27, 0.4);
+  /* Royal burgundy focus */
+
+  /* Text colors - Premium corporate typography */
+  --text-primary: #0f172a;
+  /* High contrast prestigious slate charcoal */
+  --text-secondary: #475569;
+  /* Elegant slate grey */
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Accents */
+  --accent-sky: #9e1b1b;
+  /* Royal Burgundy primary */
+  --accent-sky-glow: rgba(158, 27, 27, 0.06);
+
+  /* Centralized Dark-Sidebar Theme Text Variables */
+  --sidebar-text-primary: #ffffff;
+  --sidebar-text-secondary: #94a3b8;
+  --sidebar-text-muted: #64748b;
+
+  /* Legal Citator Signals - Clear, academic tones */
+  --color-followed: #15803d;
+  /* Deep forest green */
+  --color-followed-bg: rgba(21, 128, 61, 0.06);
+  --color-followed-border: rgba(21, 128, 61, 0.2);
+
+  --color-distinguished: #b45309;
+  /* Antique Ochre */
+  --color-distinguished-bg: rgba(180, 83, 9, 0.06);
+  --color-distinguished-border: rgba(180, 83, 9, 0.2);
+
+  --color-overruled: #991b1b;
+  /* Crimson scarlet */
+  --color-overruled-bg: rgba(153, 27, 27, 0.06);
+  --color-overruled-border: rgba(153, 27, 27, 0.2);
+
+  --color-neutral: #64748b;
+  /* Brushed slate-silver / neutral */
+  --color-neutral-bg: rgba(148, 163, 184, 0.06);
+  --color-neutral-border: rgba(148, 163, 184, 0.2);
+
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Transitions */
+  --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows - Crisp, organic modern panel shadows */
+  --shadow-premium: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 134, 11, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 134, 11, 0.35);
+}
+
+/* Typography Helpers */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accent-sky);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+a:hover {
+  text-shadow: 0 0 8px rgba(158, 27, 27, 0.2);
+}
+
+/* Paper Sheet Layout panels */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-premium);
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: rgba(184, 134, 11, 0.25);
+  box-shadow: 0 8px 30px -4px rgba(165, 150, 130, 0.18), 0 4px 12px -2px rgba(165, 150, 130, 0.12);
+}
+
+/* Custom interactive components */
+.accent-glow {
+  position: relative;
+}
+
+.accent-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px var(--accent-sky);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+.accent-glow:hover::after {
+  opacity: 0.1;
+}
+
+/* Layout Grid Structure */
+.app-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+.main-content {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  background: radial-gradient(circle at 70% 20%, rgba(184, 134, 11, 0.04) 0%, transparent 60%);
+}
+
+/* Specific Citator Signal Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.status-badge.followed {
+  background: var(--color-followed-bg);
+  border-color: var(--color-followed-border);
+  color: var(--color-followed);
+}
+
+.status-badge.distinguished {
+  background: var(--color-distinguished-bg);
+  border-color: var(--color-distinguished-border);
+  color: var(--color-distinguished);
+}
+
+.status-badge.overruled {
+  background: var(--color-overruled-bg);
+  border-color: var(--color-overruled-border);
+  color: var(--color-overruled);
+}
+
+.status-badge.neutral {
+  background: var(--color-neutral-bg);
+  border-color: var(--color-neutral-border);
+  color: var(--color-neutral);
+}
+
+/* Citator Graph Precedent Animations */
+@keyframes pulseGlow {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.graph-node-pulse {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Highlighted Annotation Styles */
+.judgment-text mark {
+  background: rgba(184, 134, 11, 0.12);
+  color: inherit;
+  border-bottom: 2px solid var(--border-subtle);
+  padding: 2px 0;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.judgment-text mark:hover {
+  background: rgba(184, 134, 11, 0.25);
+}
+
+/* Range input styled customly */
+.range-slider-container {
+  position: relative;
+  width: 100%;
+  height: 24px;
+}
+
+.dual-range {
+  position: absolute;
+  width: 100%;
+  height: 24px;
+  -webkit-appearance: none;
+  background: none;
+  pointer-events: none;
+  margin: 0;
+  top: 0;
+  left: 0;
+}
+
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-sky);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 8px var(--accent-sky);
+  position: relative;
+  z-index: 10;
+  transition: transform 0.1s ease;
+}
+
+.dual-range::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.dual-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-sky);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 8px var(--accent-sky);
+  position: relative;
+  z-index: 10;
+  border: none;
+  transition: transform 0.1s ease;
+}
+
+.dual-range::-moz-range-thumb:hover {
+  transform: scale(1.25);
+}
